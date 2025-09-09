@@ -9,7 +9,7 @@ import (
 	"github.com/luna4dev/airlock-client/middleware"
 )
 
-func main() {
+func httpServer() {
 	// Set environment variables
 	os.Setenv("JWT_SECRET", "jumping-jackis-17-years-o!d")
 	os.Setenv("JWT_ISSUER", "airlock-dev")
@@ -55,6 +55,6 @@ func main() {
 	fmt.Println("Try:")
 	fmt.Println("  curl http://localhost:8080/public")
 	fmt.Println("  curl -H 'Authorization: Bearer <your-jwt>' http://localhost:8080/protected")
-	
+
 	http.ListenAndServe(":8080", mux)
 }

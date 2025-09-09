@@ -8,7 +8,7 @@ import (
 	"github.com/luna4dev/airlock-client/middleware"
 )
 
-func main() {
+func ginServer() {
 	// Set environment variables
 	os.Setenv("JWT_SECRET", "jumping-jackis-17-years-o!d")
 	os.Setenv("JWT_ISSUER", "airlock-dev")

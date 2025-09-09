@@ -53,7 +53,7 @@ func GetUserID(ctx context.Context) (string, bool) {
 	if !ok || claims == nil {
 		return "", false
 	}
-	return claims.UserID, true
+	return claims.Subject, true
 }
 
 // RequireUserID extracts user ID from context, returning error if not found

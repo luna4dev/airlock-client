@@ -44,7 +44,7 @@ func GetUserFromGinContext(c *gin.Context) (*auth.AirlockJWTClaimsV1, bool) {
 	if !exists {
 		return nil, false
 	}
-	
+
 	claims, ok := value.(*auth.AirlockJWTClaimsV1)
 	return claims, ok
 }
@@ -55,7 +55,7 @@ func GetUserIDFromGin(c *gin.Context) (string, bool) {
 	if !ok || claims == nil {
 		return "", false
 	}
-	return claims.UserID, true
+	return claims.Subject, true
 }
 
 // RequireUserIDFromGin extracts user ID from Gin context, returning error if not found
