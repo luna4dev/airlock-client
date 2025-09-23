@@ -5,7 +5,7 @@ import (
 	"os"
 
 	"github.com/gin-gonic/gin"
-	"github.com/luna4dev/airlock-client/middleware"
+	"github.com/luna4dev/airlock-client/alcgin"
 )
 
 func ginServer() {
@@ -15,7 +15,6 @@ func ginServer() {
 
 	r := gin.Default()
 
-	// Public route (no middleware)
 	r.GET("/public", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{
 			"message": "This is a public endpoint",
@@ -24,11 +23,11 @@ func ginServer() {
 
 	// Protected group with middleware
 	protected := r.Group("/")
-	protected.Use(middleware.GinAuthMiddleware())
+	protected.Use(alcgin.NewAuthMiddleware())
 	{
 		protected.GET("/protected", func(c *gin.Context) {
 			// Step 5: Extract user from Gin context that middleware put there
-			user, exists := middleware.GetUserFromGinContext(c)
+			user, exists := alcgin.GetUserFromContext(c)
 			if !exists {
 				// This shouldn't happen if middleware is working correctly
 				c.JSON(http.StatusInternalServerError, gin.H{"error": "No user in context"})
@@ -47,7 +46,7 @@ func ginServer() {
 
 		protected.GET("/profile", func(c *gin.Context) {
 			// Another example: Simple user profile endpoint
-			user, exists := middleware.GetUserFromGinContext(c)
+			user, exists := alcgin.GetUserFromContext(c)
 			if !exists {
 				c.JSON(http.StatusInternalServerError, gin.H{"error": "No user in context"})
 				return

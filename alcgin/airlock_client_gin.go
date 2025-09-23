@@ -1,4 +1,4 @@
-package middleware
+package alcgin
 
 import (
 	"errors"
@@ -12,8 +12,8 @@ const (
 	GinUserKey = "user"
 )
 
-// GinAuthMiddleware returns a Gin middleware that validates JWT tokens
-func GinAuthMiddleware() gin.HandlerFunc {
+// NewAuthMiddleware returns a Gin middleware that validates JWT tokens
+func NewAuthMiddleware() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		// Extract token from Authorization header
 		authHeader := c.GetHeader("Authorization")
@@ -39,7 +39,7 @@ func GinAuthMiddleware() gin.HandlerFunc {
 }
 
 // GetUserFromGinContext extracts user claims from Gin context
-func GetUserFromGinContext(c *gin.Context) (*auth.AirlockJWTClaimsV1, bool) {
+func GetUserFromContext(c *gin.Context) (*auth.AirlockJWTClaimsV1, bool) {
 	value, exists := c.Get(GinUserKey)
 	if !exists {
 		return nil, false
@@ -50,8 +50,8 @@ func GetUserFromGinContext(c *gin.Context) (*auth.AirlockJWTClaimsV1, bool) {
 }
 
 // GetUserIDFromGin extracts just the user ID from Gin context
-func GetUserIDFromGin(c *gin.Context) (string, bool) {
-	claims, ok := GetUserFromGinContext(c)
+func GetUserIDFromContext(c *gin.Context) (string, bool) {
+	claims, ok := GetUserFromContext(c)
 	if !ok || claims == nil {
 		return "", false
 	}
@@ -59,8 +59,8 @@ func GetUserIDFromGin(c *gin.Context) (string, bool) {
 }
 
 // RequireUserIDFromGin extracts user ID from Gin context, returning error if not found
-func RequireUserIDFromGin(c *gin.Context) (string, error) {
-	userID, exists := GetUserIDFromGin(c)
+func RequireUserIDFromContext(c *gin.Context) (string, error) {
+	userID, exists := GetUserIDFromContext(c)
 	if !exists {
 		return "", errors.New("user not found in context")
 	}
@@ -68,8 +68,8 @@ func RequireUserIDFromGin(c *gin.Context) (string, error) {
 }
 
 // RequireUserFromGin extracts user claims from Gin context, returning error if not found
-func RequireUserFromGin(c *gin.Context) (*auth.AirlockJWTClaimsV1, error) {
-	user, exists := GetUserFromGinContext(c)
+func RequireUserFromContext(c *gin.Context) (*auth.AirlockJWTClaimsV1, error) {
+	user, exists := GetUserFromContext(c)
 	if !exists {
 		return nil, errors.New("user not found in context")
 	}

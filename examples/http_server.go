@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"os"
 
-	"github.com/luna4dev/airlock-client/middleware"
+	"github.com/luna4dev/airlock-client/alchttp"
 )
 
 func httpServer() {
@@ -20,7 +20,7 @@ func httpServer() {
 	// Protected route that uses context
 	protectedHandler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		// Step 5: Extract user from context that middleware put there
-		user, exists := middleware.GetUserFromContext(r.Context())
+		user, exists := alchttp.GetUserFromContext(r.Context())
 		if !exists {
 			// This shouldn't happen if middleware is working correctly
 			http.Error(w, "No user in context", http.StatusInternalServerError)
@@ -41,7 +41,7 @@ func httpServer() {
 	})
 
 	// Apply middleware to protected route
-	mux.Handle("/protected", middleware.AuthMiddleware(protectedHandler))
+	mux.Handle("/protected", alchttp.NewAuthMiddleware(protectedHandler))
 
 	// Public route (no middleware)
 	mux.HandleFunc("/public", func(w http.ResponseWriter, r *http.Request) {
